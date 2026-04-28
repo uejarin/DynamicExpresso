@@ -70,7 +70,11 @@ namespace DynamicExpresso.Parsing
 			ValidateToken(TokenId.End, ErrorMessages.SyntaxError);
 			return expr;
 		}
-
+		/// <summary>
+		/// 解析表达式段
+		/// </summary>
+		/// <param name="returnType">表达式结果类型</param>
+		/// <returns></returns>
 		private Expression ParseExpressionSegment(Type returnType)
 		{
 			var errorPos = _token.pos;
@@ -83,7 +87,10 @@ namespace DynamicExpresso.Parsing
 
 			return expression;
 		}
-
+		/// <summary>
+		/// 解析表达式段
+		/// </summary>
+		/// <returns></returns>
 		private Expression ParseExpressionSegment()
 		{
 			// The following methods respect the operator precedence as defined in
@@ -211,8 +218,11 @@ namespace DynamicExpresso.Parsing
 			NextToken();
 			return new ParameterWithPosition(pos, name, type);
 		}
-
-		// = operator
+		/// <summary>
+		/// 解析运算符  = operator
+		/// </summary>
+		/// <returns></returns>
+		/// <exception cref="AssignmentOperatorDisabledException"></exception>
 		private Expression ParseAssignment()
 		{
 			var left = ParseConditional();
@@ -1043,7 +1053,6 @@ namespace DynamicExpresso.Parsing
 				return ParseTypeof();
 			if (_token.text == ParserConstants.KeywordDefault)
 				return ParseDefaultOperator();
-
 			if (_arguments.TryGetIdentifier(_token.text, out var keywordExpression))
 			{
 				NextToken();
